@@ -126,14 +126,16 @@ The frontend is built with Next.js 15 and fully optimized for instant deployment
 
 ### Option A: Direct Deployment via Vercel Dashboard (Recommended)
 
-1. **Push your repository to GitHub** (see Git Push section below).
+1. **Push your repository to GitHub**.
 2. Go to **[Vercel Dashboard](https://vercel.com/new)** and click **Add New Project**.
 3. Import your GitHub repository: `arunsakthi2802-star/-XDR-Threat-Detection-Platform`.
 4. Configure Project Settings:
-   - **Framework Preset**: `Next.js`
-   - **Root Directory**: Select `frontend` (or leave default `./` as root `vercel.json` will automatically route to `frontend`).
+   - **Framework Preset**: `Next.js` (automatically detected via root `package.json` and `frontend/package.json`)
+   - **Root Directory**:
+     - *Zero-Config (Default `./`)*: The root `package.json` delegates builds to `frontend/`.
+     - *Alternative*: Click Edit next to **Root Directory** and select `frontend`.
    - **Build Command**: `npm run build`
-   - **Output Directory**: `.next`
+   - **Output Directory**: `frontend/.next` (or `.next` if Root Directory is set to `frontend`)
 5. Set **Environment Variables** in Vercel:
    ```env
    NEXT_PUBLIC_BACKEND_URL=https://your-backend-api.onrender.com
